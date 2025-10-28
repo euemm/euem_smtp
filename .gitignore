@@ -1,0 +1,248 @@
+# SMTP Server Documentation - .gitignore
+
+# =================================================================
+# CRITICAL: Sensitive Files - NEVER commit these
+# =================================================================
+
+# Postfix sensitive files
+**/sasl_passwd
+**/sasl_passwd.db
+**/sasl_passwd.txt
+**/generic.db
+**/tls_policy.db
+**/virtual.db
+**/aliases.db
+
+# SSL/TLS Private Keys
+**/*.key
+**/*.pem
+**/privkey*
+**/*.crt
+**/*.csr
+
+# Any file containing "password", "passwd", "credentials", or "secret"
+**/*password*
+**/*passwd*
+**/*credential*
+**/*secret*
+**/*auth*
+**/credentials.*
+**/secrets.*
+
+# AWS and cloud credentials
+**/.aws/
+**/aws-credentials*
+**/*access-key*
+**/*secret-access*
+
+# SSH keys
+**/*.ssh/
+**/id_rsa*
+**/id_dsa*
+**/id_ecdsa*
+**/id_ed25519*
+
+# =================================================================
+# Mail Server Files - Don't accidentally commit actual server files
+# =================================================================
+
+# Mail queue and spool directories
+**/queue/
+**/spool/
+**/Maildir/
+**/mail/
+
+# Database files
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+
+# Log files
+**/*.log
+**/logs/
+**/mail.log*
+**/mail.err*
+**/mail.warn*
+**/syslog*
+
+# Backup files
+**/*.backup
+**/*.bak
+**/*.old
+**/*.orig
+**/*~
+**/backup/
+**/backups/
+
+# Compressed archives that might contain sensitive data
+**/*backup*.tar.gz
+**/*backup*.tgz
+**/*backup*.zip
+**/*config*.tar.gz
+**/*mail*.tar.gz
+
+# =================================================================
+# System and Editor Files
+# =================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.fseventsd
+.TemporaryItems
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# =================================================================
+# Development and IDE Files
+# =================================================================
+
+# VSCode
+.vscode/
+*.code-workspace
+.history/
+
+# Cursor
+.cursor/
+
+# JetBrains IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Vim
+*.swp
+*.swo
+*~
+.*.swp
+.*.swo
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Atom
+.atom/
+
+# =================================================================
+# Temporary Files
+# =================================================================
+
+# General temp files
+*.tmp
+*.temp
+**/tmp/
+**/temp/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+*.egg-info/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# =================================================================
+# Documentation and Build Artifacts
+# =================================================================
+
+# Generated documentation
+**/build/
+**/dist/
+**/_build/
+**/site/
+
+# LaTeX
+*.aux
+*.lof
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+.*.lb
+
+# =================================================================
+# Version Control
+# =================================================================
+
+# Git
+*.orig
+*.rej
+.git/
+
+# SVN
+.svn/
+
+# Mercurial
+.hg/
+
+# =================================================================
+# Custom Exclusions for This Project
+# =================================================================
+
+# If you ever copy actual server configs, ignore them
+**/actual-config/
+**/production-config/
+**/live-config/
+
+# Test files with real credentials
+**/test-credentials.*
+**/real-*.txt
+
+# Any file marked as "private" or "local"
+**/*private*
+**/*local*
+**/.env
+**/.env.*
+
+# Output from diagnostic commands that might contain sensitive info
+**/postconf-output.txt
+**/doveconf-output.txt
+**/netstat-output.txt
+**/ss-output.txt
+
+# =================================================================
+# Notes and TODO files that might contain sensitive information
+# =================================================================
+
+**/PRIVATE.md
+**/TODO-private.md
+**/notes-private.*
+**/scratch.*
+

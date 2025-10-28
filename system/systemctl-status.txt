@@ -1,0 +1,52 @@
+# Postfix
+● postfix.service - Postfix Mail Transport Agent
+     Loaded: loaded (/usr/lib/systemd/system/postfix.service; enabled; preset: enabled)
+     Active: active (exited) since Sat 2025-10-04 05:04:15 UTC; 3 weeks 2 days ago
+       Docs: man:postfix(1)
+   Main PID: 1187 (code=exited, status=0/SUCCESS)
+        CPU: 4ms
+
+Oct 04 05:04:15 ip-172-31-21-113 systemd[1]: Starting postfix.service - Postfix Mail Transport Agent...
+Oct 04 05:04:15 ip-172-31-21-113 systemd[1]: Finished postfix.service - Postfix Mail Transport Agent.
+
+# Dovecot
+● dovecot.service - Dovecot IMAP/POP3 email server
+     Loaded: loaded (/usr/lib/systemd/system/dovecot.service; enabled; preset: enabled)
+     Active: active (running) since Sat 2025-10-11 03:13:30 UTC; 2 weeks 3 days ago
+       Docs: man:dovecot(1)
+             https://doc.dovecot.org/
+   Main PID: 47840 (dovecot)
+     Status: "v2.3.21 (47349e2482) running"
+      Tasks: 9 (limit: 482)
+     Memory: 14.0M (peak: 54.6M swap: 4.1M swap peak: 17.3M)
+        CPU: 6min 34.580s
+     CGroup: /system.slice/dovecot.service
+             ├─ 47840 /usr/sbin/dovecot -F
+             ├─ 47845 dovecot/anvil
+             ├─ 47846 dovecot/log
+             ├─ 47847 dovecot/config
+             ├─ 48787 dovecot/stats
+             ├─130882 dovecot/imap-login
+             ├─130885 dovecot/imap
+             ├─130886 dovecot/imap-login
+             └─130887 dovecot/imap
+
+Oct 28 04:04:00 ip-172-31-21-113 dovecot[47846]: imap-login: Login: user=<euem>, method=PLAIN, rip=100.0.118.239, lip=172.31.21.113, mpid=131251, TLS, session=<fTQNGzBCbOhkAHbv>
+Oct 28 04:04:07 ip-172-31-21-113 dovecot[47846]: imap(euem)<131251><fTQNGzBCbOhkAHbv>: Disconnected: Connection closed (IDLE running for 0.001 + waiting input for 5.748 secs, 2 B in + 10 B out, state=wait-input) in=285 out=1538 deleted=0 expunged=0 trashed=0 hdr_count=0 hdr_bytes=0 body_count=0 body_bytes=0
+Oct 28 04:05:32 ip-172-31-21-113 dovecot[47846]: imap-login: Login: user=<euem>, method=PLAIN, rip=100.0.118.239, lip=172.31.21.113, mpid=131259, TLS, session=<XbuVIDBCfOhkAHbv>
+Oct 28 04:05:38 ip-172-31-21-113 dovecot[47846]: imap(euem)<131259><XbuVIDBCfOhkAHbv>: Disconnected: Connection closed (IDLE running for 0.001 + waiting input for 4.393 secs, 2 B in + 10 B out, state=wait-input) in=441 out=1678 deleted=0 expunged=0 trashed=0 hdr_count=0 hdr_bytes=0 body_count=0 body_bytes=0
+Oct 28 04:16:10 ip-172-31-21-113 dovecot[47846]: imap-login: Disconnected: Connection closed: SSL_accept() failed: error:0A0000C1:SSL routines::no shared cipher (no auth attempts in 2 secs): user=<>, rip=45.56.108.31, lip=172.31.21.113, TLS handshaking: SSL_accept() failed: error:0A0000C1:SSL routines::no shared cipher, session=<j9OdRjBCSO4tOGwf>
+Oct 28 04:20:31 ip-172-31-21-113 dovecot[47846]: imap-login: Login: user=<euem>, method=PLAIN, rip=100.0.118.239, lip=172.31.21.113, mpid=131482, TLS, session=<j6QjVjBChOhkAHbv>
+Oct 28 04:20:39 ip-172-31-21-113 dovecot[47846]: imap(euem)<131482><j6QjVjBChOhkAHbv>: Disconnected: Connection closed (IDLE running for 0.001 + waiting input for 4.631 secs, 2 B in + 10 B out, state=wait-input) in=559 out=5406 deleted=0 expunged=0 trashed=0 hdr_count=2 hdr_bytes=864 body_count=2 body_bytes=2204
+Oct 28 04:32:14 ip-172-31-21-113 dovecot[47846]: imap-login: Login: user=<euem>, method=PLAIN, rip=100.0.118.239, lip=172.31.21.113, mpid=131666, TLS, session=</YAIgDBCjehkAHbv>
+Oct 28 04:32:20 ip-172-31-21-113 dovecot[47846]: imap(euem)<131666></YAIgDBCjehkAHbv>: Disconnected: Connection closed (IDLE running for 0.001 + waiting input for 4.372 secs, 2 B in + 10 B out, state=wait-input) in=362 out=1734 deleted=0 expunged=0 trashed=0 hdr_count=0 hdr_bytes=0 body_count=0 body_bytes=0
+Oct 28 04:34:36 ip-172-31-21-113 dovecot[47846]: imap-login: Disconnected: Connection closed (no auth attempts in 0 secs): user=<>, rip=45.33.80.150, lip=172.31.21.113, session=<luiBiDBCSO4tIVCW>
+
+# Certbot (if present)
+● certbot.timer - Run certbot twice daily
+     Loaded: loaded (/usr/lib/systemd/system/certbot.timer; enabled; preset: enabled)
+     Active: active (waiting) since Sat 2025-10-04 05:04:13 UTC; 3 weeks 2 days ago
+    Trigger: Tue 2025-10-28 10:31:43 UTC; 5h 53min left
+   Triggers: ● certbot.service
+
+Oct 04 05:04:13 ip-172-31-21-113 systemd[1]: Started certbot.timer - Run certbot twice daily.

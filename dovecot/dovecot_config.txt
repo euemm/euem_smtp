@@ -1,0 +1,580 @@
+# 2.3.21 (47349e2482): /etc/dovecot/dovecot.conf
+# Pigeonhole version 0.5.21 (f6cd4b8e)
+# OS: Linux 6.14.0-1014-aws aarch64 Ubuntu 24.04.3 LTS
+# Hostname: ip-172-31-21-113.us-east-2.compute.internal
+auth_mechanisms = plain login
+mail_location = maildir:~/Maildir
+mail_privileged_group = mail
+namespace {
+  inbox = yes
+  location =
+  mailbox {
+    special_use = \Drafts
+    name = Drafts
+  }
+  mailbox {
+    special_use = \Junk
+    name = Junk
+  }
+  mailbox {
+    special_use = \Sent
+    name = Sent
+  }
+  mailbox {
+    special_use = \Sent
+    name = Sent Messages
+  }
+  mailbox {
+    special_use = \Trash
+    name = Trash
+  }
+  prefix =
+  name = inbox
+}
+passdb {
+  driver = pam
+}
+protocols = " imap lmtp pop3"
+service replication-notify-fifo {
+  name = aggregator
+}
+service anvil-auth-penalty {
+  name = anvil
+}
+service auth-worker {
+  name = auth-worker
+}
+service {
+  unix_listener {
+    group = postfix
+    mode = 0660
+    user = postfix
+    path = /var/spool/postfix/private/auth
+  }
+  unix_listener {
+    group = dovecot
+    mode = 0666
+    user = dovecot
+    path = auth-userdb
+  }
+  name = auth
+}
+service config {
+  name = config
+}
+service dict-async {
+  name = dict-async
+}
+service dict {
+  name = dict
+}
+service login/proxy-notify {
+  name = director
+}
+service dns-client {
+  name = dns-client
+}
+service doveadm-server {
+  name = doveadm
+}
+service imap-hibernate {
+  name = imap-hibernate
+}
+service {
+  inet_listener {
+    port = 143
+    name = imap
+  }
+  inet_listener {
+    port = 993
+    ssl = yes
+    name = imaps
+  }
+  name = imap-login
+}
+service imap-urlauth {
+  name = imap-urlauth-login
+}
+service imap-urlauth-worker {
+  name = imap-urlauth-worker
+}
+service token-login/imap-urlauth {
+  name = imap-urlauth
+}
+service imap-master {
+  name = imap
+}
+service indexer-worker {
+  name = indexer-worker
+}
+service indexer {
+  name = indexer
+}
+service ipc {
+  name = ipc
+}
+service lmtp {
+  name = lmtp
+}
+service log-errors {
+  name = log
+}
+service old-stats-mail {
+  name = old-stats
+}
+service pop3 {
+  name = pop3-login
+}
+service login/pop3 {
+  name = pop3
+}
+service replicator-doveadm {
+  name = replicator
+}
+service login/stats-writer {
+  name = stats
+}
+service submission {
+  name = submission-login
+}
+service login/submission {
+  name = submission
+}
+ssl = required
+ssl_cert = </etc/letsencrypt/live/mail.euem.net/fullchain.pem
+ssl_client_ca_dir = /etc/ssl/certs
+ssl_dh = # hidden, use -P to show it
+ssl_key = # hidden, use -P to show it
+userdb {
+  driver = passwd
+}
+protocol lmtp {
+  service replication-notify-fifo {
+    name = aggregator
+  }
+  service anvil-auth-penalty {
+    name = anvil
+  }
+  service auth-worker {
+    name = auth-worker
+  }
+  service auth-client {
+    name = auth
+  }
+  service config {
+    name = config
+  }
+  service dict-async {
+    name = dict-async
+  }
+  service dict {
+    name = dict
+  }
+  service login/proxy-notify {
+    name = director
+  }
+  service dns-client {
+    name = dns-client
+  }
+  service doveadm-server {
+    name = doveadm
+  }
+  service imap-hibernate {
+    name = imap-hibernate
+  }
+  service imap {
+    name = imap-login
+  }
+  service imap-urlauth {
+    name = imap-urlauth-login
+  }
+  service imap-urlauth-worker {
+    name = imap-urlauth-worker
+  }
+  service token-login/imap-urlauth {
+    name = imap-urlauth
+  }
+  service imap-master {
+    name = imap
+  }
+  service indexer-worker {
+    name = indexer-worker
+  }
+  service indexer {
+    name = indexer
+  }
+  service ipc {
+    name = ipc
+  }
+  service lmtp {
+    name = lmtp
+  }
+  service log-errors {
+    name = log
+  }
+  service old-stats-mail {
+    name = old-stats
+  }
+  service pop3 {
+    name = pop3-login
+  }
+  service login/pop3 {
+    name = pop3
+  }
+  service replicator-doveadm {
+    name = replicator
+  }
+  service login/stats-writer {
+    name = stats
+  }
+  service submission {
+    name = submission-login
+  }
+  service login/submission {
+    name = submission
+  }
+}
+protocol !indexer-worker {
+  service replication-notify-fifo {
+    name = aggregator
+  }
+  service anvil-auth-penalty {
+    name = anvil
+  }
+  service auth-worker {
+    name = auth-worker
+  }
+  service auth-client {
+    name = auth
+  }
+  service config {
+    name = config
+  }
+  service dict-async {
+    name = dict-async
+  }
+  service dict {
+    name = dict
+  }
+  service login/proxy-notify {
+    name = director
+  }
+  service dns-client {
+    name = dns-client
+  }
+  service doveadm-server {
+    name = doveadm
+  }
+  service imap-hibernate {
+    name = imap-hibernate
+  }
+  service imap {
+    name = imap-login
+  }
+  service imap-urlauth {
+    name = imap-urlauth-login
+  }
+  service imap-urlauth-worker {
+    name = imap-urlauth-worker
+  }
+  service token-login/imap-urlauth {
+    name = imap-urlauth
+  }
+  service imap-master {
+    name = imap
+  }
+  service indexer-worker {
+    name = indexer-worker
+  }
+  service indexer {
+    name = indexer
+  }
+  service ipc {
+    name = ipc
+  }
+  service lmtp {
+    name = lmtp
+  }
+  service log-errors {
+    name = log
+  }
+  service old-stats-mail {
+    name = old-stats
+  }
+  service pop3 {
+    name = pop3-login
+  }
+  service login/pop3 {
+    name = pop3
+  }
+  service replicator-doveadm {
+    name = replicator
+  }
+  service login/stats-writer {
+    name = stats
+  }
+  service submission {
+    name = submission-login
+  }
+  service login/submission {
+    name = submission
+  }
+}
+protocol lda {
+  service replication-notify-fifo {
+    name = aggregator
+  }
+  service anvil-auth-penalty {
+    name = anvil
+  }
+  service auth-worker {
+    name = auth-worker
+  }
+  service auth-client {
+    name = auth
+  }
+  service config {
+    name = config
+  }
+  service dict-async {
+    name = dict-async
+  }
+  service dict {
+    name = dict
+  }
+  service login/proxy-notify {
+    name = director
+  }
+  service dns-client {
+    name = dns-client
+  }
+  service doveadm-server {
+    name = doveadm
+  }
+  service imap-hibernate {
+    name = imap-hibernate
+  }
+  service imap {
+    name = imap-login
+  }
+  service imap-urlauth {
+    name = imap-urlauth-login
+  }
+  service imap-urlauth-worker {
+    name = imap-urlauth-worker
+  }
+  service token-login/imap-urlauth {
+    name = imap-urlauth
+  }
+  service imap-master {
+    name = imap
+  }
+  service indexer-worker {
+    name = indexer-worker
+  }
+  service indexer {
+    name = indexer
+  }
+  service ipc {
+    name = ipc
+  }
+  service lmtp {
+    name = lmtp
+  }
+  service log-errors {
+    name = log
+  }
+  service old-stats-mail {
+    name = old-stats
+  }
+  service pop3 {
+    name = pop3-login
+  }
+  service login/pop3 {
+    name = pop3
+  }
+  service replicator-doveadm {
+    name = replicator
+  }
+  service login/stats-writer {
+    name = stats
+  }
+  service submission {
+    name = submission-login
+  }
+  service login/submission {
+    name = submission
+  }
+}
+protocol imap {
+  service replication-notify-fifo {
+    name = aggregator
+  }
+  service anvil-auth-penalty {
+    name = anvil
+  }
+  service auth-worker {
+    name = auth-worker
+  }
+  service auth-client {
+    name = auth
+  }
+  service config {
+    name = config
+  }
+  service dict-async {
+    name = dict-async
+  }
+  service dict {
+    name = dict
+  }
+  service login/proxy-notify {
+    name = director
+  }
+  service dns-client {
+    name = dns-client
+  }
+  service doveadm-server {
+    name = doveadm
+  }
+  service imap-hibernate {
+    name = imap-hibernate
+  }
+  service imap {
+    name = imap-login
+  }
+  service imap-urlauth {
+    name = imap-urlauth-login
+  }
+  service imap-urlauth-worker {
+    name = imap-urlauth-worker
+  }
+  service token-login/imap-urlauth {
+    name = imap-urlauth
+  }
+  service imap-master {
+    name = imap
+  }
+  service indexer-worker {
+    name = indexer-worker
+  }
+  service indexer {
+    name = indexer
+  }
+  service ipc {
+    name = ipc
+  }
+  service lmtp {
+    name = lmtp
+  }
+  service log-errors {
+    name = log
+  }
+  service old-stats-mail {
+    name = old-stats
+  }
+  service pop3 {
+    name = pop3-login
+  }
+  service login/pop3 {
+    name = pop3
+  }
+  service replicator-doveadm {
+    name = replicator
+  }
+  service login/stats-writer {
+    name = stats
+  }
+  service submission {
+    name = submission-login
+  }
+  service login/submission {
+    name = submission
+  }
+}
+protocol pop3 {
+  service replication-notify-fifo {
+    name = aggregator
+  }
+  service anvil-auth-penalty {
+    name = anvil
+  }
+  service auth-worker {
+    name = auth-worker
+  }
+  service auth-client {
+    name = auth
+  }
+  service config {
+    name = config
+  }
+  service dict-async {
+    name = dict-async
+  }
+  service dict {
+    name = dict
+  }
+  service login/proxy-notify {
+    name = director
+  }
+  service dns-client {
+    name = dns-client
+  }
+  service doveadm-server {
+    name = doveadm
+  }
+  service imap-hibernate {
+    name = imap-hibernate
+  }
+  service imap {
+    name = imap-login
+  }
+  service imap-urlauth {
+    name = imap-urlauth-login
+  }
+  service imap-urlauth-worker {
+    name = imap-urlauth-worker
+  }
+  service token-login/imap-urlauth {
+    name = imap-urlauth
+  }
+  service imap-master {
+    name = imap
+  }
+  service indexer-worker {
+    name = indexer-worker
+  }
+  service indexer {
+    name = indexer
+  }
+  service ipc {
+    name = ipc
+  }
+  service lmtp {
+    name = lmtp
+  }
+  service log-errors {
+    name = log
+  }
+  service old-stats-mail {
+    name = old-stats
+  }
+  service pop3 {
+    name = pop3-login
+  }
+  service login/pop3 {
+    name = pop3
+  }
+  service replicator-doveadm {
+    name = replicator
+  }
+  service login/stats-writer {
+    name = stats
+  }
+  service submission {
+    name = submission-login
+  }
+  service login/submission {
+    name = submission
+  }
+}

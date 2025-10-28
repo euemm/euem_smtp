@@ -1,0 +1,89 @@
+# =========================
+# Identity
+# =========================
+myhostname = mail.euem.net
+mydomain = euem.net
+myorigin = $mydomain
+mydestination = localhost, localhost.$mydomain, $myhostname, $mydomain
+append_dot_mydomain = no
+inet_interfaces = all
+inet_protocols = ipv4
+home_mailbox = Maildir/
+
+# =========================
+# Relay policy (clients must auth to send)
+# =========================
+mynetworks = 127.0.0.0/8
+relay_domains =
+smtpd_relay_restrictions =
+    permit_sasl_authenticated,
+    permit_mynetworks,
+    reject_unauth_destination
+
+# =========================
+# TLS (server side) - for client submission to your Postfix
+# =========================
+smtpd_tls_cert_file = /etc/letsencrypt/live/mail.euem.net/fullchain.pem
+smtpd_tls_key_file  = /etc/letsencrypt/live/mail.euem.net/privkey.pem
+smtpd_use_tls = yes
+smtpd_tls_security_level = encrypt
+smtpd_tls_auth_only = yes
+smtpd_tls_loglevel = 1
+smtpd_tls_received_header = yes
+
+# =========================
+# TLS (client side) - for your Postfix to talk to SES over TLS
+# =========================
+smtp_use_tls = yes
+smtp_tls_security_level = may
+smtp_tls_loglevel = 1
+smtp_tls_CAfile = /etc/ssl/certs/ca-certificates.crt
+
+# =========================
+# SASL auth (clients submitting to you)
+# =========================
+smtpd_sasl_type = dovecot
+smtpd_sasl_path = private/auth
+smtpd_sasl_auth_enable = yes
+
+# =========================
+# Outbound via SES (smart host)
+# =========================
+relayhost = [email-smtp.us-east-2.amazonaws.com]:587
+
+smtp_sasl_auth_enable = yes
+smtp_sasl_password_maps = hash:/etc/postfix/sasl_passwd
+smtp_sasl_security_options = noanonymous
+
+# Optional: force TLS to SES only
+#smtp_use_tls = yes
+smtp_tls_policy_maps = hash:/etc/postfix/tls_policy
+
+# =========================
+# Hygiene & limits
+# =========================
+smtpd_helo_required = yes
+smtpd_helo_restrictions =
+    permit_mynetworks,
+    reject_invalid_helo_hostname,
+    reject_non_fqdn_helo_hostname
+
+smtpd_sender_restrictions =
+    reject_non_fqdn_sender,
+    reject_unknown_sender_domain
+
+smtpd_recipient_restrictions =
+    permit_sasl_authenticated,
+    permit_mynetworks,
+    reject_non_fqdn_recipient,
+    reject_unknown_recipient_domain,
+    reject_unauth_destination
+
+#~25MB
+message_size_limit = 26214400
+recipient_delimiter = +
+bounce_queue_lifetime = 1d
+maximal_queue_lifetime = 1d
+default_process_limit = 50
+smtp_generic_maps = hash:/etc/postfix/generic
+smtpd_sasl_security_options = noanonymous
