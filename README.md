@@ -1062,19 +1062,50 @@ sudo doveadm reload
 
 ### User Mailbox Management
 
-#### Create New Mail User
+#### Add a New Mail User
+
+Follow these steps to provision a mailbox-backed SMTP/IMAP account such as `donotreply@euem.net`. Replace `donotreply` with the desired local-part.
+
+1. Create the system account with a home directory and no shell access:
 
 ```bash
-# Create system user
-sudo adduser newuser
-
-# Create Maildir structure
-sudo -u newuser mkdir -p /home/newuser/Maildir/{cur,new,tmp}
-
-# Set permissions
-sudo chown -R newuser:newuser /home/newuser/Maildir
-sudo chmod -R 700 /home/newuser/Maildir
+sudo useradd -m -s /usr/sbin/nologin donotreply
 ```
+
+2. Set the password that mail clients will use:
+
+```bash
+sudo passwd donotreply
+```
+
+3. Ensure the Maildir structure exists (the automation creates it, but re-running is safe):
+
+```bash
+sudo -u donotreply mkdir -p /home/donotreply/Maildir/{cur,new,tmp}
+sudo chmod 700 /home/donotreply/Maildir
+sudo chown -R donotreply:donotreply /home/donotreply
+```
+
+4. Test authentication through Dovecot:
+
+```bash
+sudo doveadm auth test donotreply 'password'
+```
+
+5. Test SMTP submission via Postfix/SES (domain suffix optional):
+
+```bash
+swaks --to test@example.com \
+	--from donotreply@euem.net \
+	--server mail.euem.net \
+	--port 587 \
+	--auth LOGIN \
+	--auth-user donotreply \
+	--auth-password 'password' \
+	--tls
+```
+
+> Note: Postfix delegates SMTP AUTH to Dovecot's system user database, so clients can authenticate with the bare username (`donotreply`). Appending `@euem.net` is optional for this stack.
 
 #### Deliver Test Mail Locally
 
